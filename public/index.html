@@ -1,34 +1,106 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#202124"><title>Selere | WhatsApp Validator</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202124">
+  <meta name="description" content="Validador de WhatsApp Selere. Organize, valide e acompanhe sua base de contatos em um só lugar.">
+  <title>Selere | Validador de WhatsApp</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-  <header class="topbar"><div class="brand"><span class="brand-mark">S</span><div><strong>SELERE</strong><small>CONSULTORIA E INTELIGÊNCIA EMPRESARIAL</small></div></div><span class="product-tag">WHATSAPP VALIDATOR</span></header>
+  <header class="topbar">
+    <div class="brand" aria-label="Selere Consultoria">
+      <span class="brand-mark">S</span>
+      <div><strong>SELERE</strong><small>CONSULTORIA E INTELIGÊNCIA EMPRESARIAL</small></div>
+    </div>
+    <div class="topbar-actions">
+      <span class="product-tag">VALIDADOR DE WHATSAPP</span>
+      <button class="btn btn-help" id="helpBtn" type="button"><span aria-hidden="true">?</span> Como utilizar</button>
+    </div>
+  </header>
+
   <main class="container">
-    <section class="intro"><div><p class="eyebrow">HIGIENIZAÇÃO DE BASES COMERCIAIS</p><h1>Validador de <em>WhatsApp</em></h1><p class="sub">Importe sua base, valide os números pela API TalkMi e acompanhe os resultados em um único painel.</p></div><div class="status-pill" id="apiStatus"><i></i> Verificando integração</div></section>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">HIGIENIZAÇÃO E ORGANIZAÇÃO DE CONTATOS</p>
+        <h1>Validador de <em>WhatsApp</em></h1>
+        <p class="sub">Prepare sua lista, verifique os números e acompanhe os resultados em um único painel.</p>
+      </div>
+      <div class="status-pill" id="apiStatus" role="status" aria-live="polite"><i></i> Verificando serviço</div>
+    </section>
+
+    <section class="quick-guide" aria-label="Resumo de utilização">
+      <div class="quick-guide-icon" aria-hidden="true">✓</div>
+      <div><strong>Simples de usar</strong><p>1. Importe sua lista&nbsp; · &nbsp;2. Confira os contatos&nbsp; · &nbsp;3. Inicie a validação&nbsp; · &nbsp;4. Exporte o resultado</p></div>
+      <button class="text-button" id="quickHelpBtn" type="button">Ver passo a passo <span aria-hidden="true">→</span></button>
+    </section>
+
     <section class="panel import-panel">
-      <div class="section-heading"><div><h2>1. Importar contatos</h2><p>Arquivos CSV ou Excel (.xlsx). Também é possível colar números manualmente.</p></div><label class="file-button" for="fileInput">＋ Selecionar arquivo</label><input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden></div>
-      <textarea id="manualInput" placeholder="Cole números com DDI + DDD + telefone, um por linha. Ex.: 5511999999999"></textarea>
-      <div class="import-actions"><span id="loadedInfo">Nenhum contato carregado</span><div><button class="btn btn-ghost" id="clearBtn">Limpar</button><button class="btn btn-primary" id="prepareBtn">Preparar lista</button></div></div>
-      <div class="hint">A planilha pode conter colunas como empresa, CNPJ, nome e telefone. A coluna de telefone será identificada automaticamente quando possível.</div>
+      <div class="section-heading">
+        <div><span class="step-label">ETAPA 1</span><h2>Importar contatos</h2><p>Envie uma planilha CSV ou Excel (.xlsx, .xls) ou cole os números manualmente.</p></div>
+        <label class="file-button" for="fileInput">＋ Selecionar arquivo</label>
+        <input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden>
+      </div>
+      <label class="field-label" for="manualInput">Ou cole os telefones abaixo, um por linha</label>
+      <textarea id="manualInput" placeholder="Ex.: 5511999999999&#10;11988887777&#10;1133334444" aria-describedby="phoneHint"></textarea>
+      <div class="import-actions">
+        <span id="loadedInfo" aria-live="polite">Nenhum contato carregado</span>
+        <div><button class="btn btn-ghost" id="clearBtn" type="button">Limpar</button><button class="btn btn-primary" id="prepareBtn" type="button">Preparar lista</button></div>
+      </div>
+      <div class="hint" id="phoneHint"><strong>Dica:</strong> sua planilha pode conter empresa, CNPJ, nome e telefone. O sistema procura automaticamente uma coluna de telefone e padroniza números brasileiros com DDD.</div>
     </section>
-    <section class="dashboard" aria-label="Indicadores">
-      <div class="metric"><span>Total processado</span><strong id="mTotal">0</strong><small>Contatos na fila e consultados</small></div>
-      <div class="metric"><span>WhatsApp válido</span><strong class="green" id="mValid">0</strong><small id="pValid">0% da base</small></div>
-      <div class="metric"><span>Inválidos</span><strong class="red" id="mInvalid">0</strong><small id="pInvalid">0% da base</small></div>
-      <div class="metric"><span>Revisar / erro</span><strong class="amber" id="mReview">0</strong><small>Retorno inconclusivo ou falha</small></div>
+
+    <section class="dashboard" aria-label="Indicadores da lista">
+      <div class="metric"><span>Total na lista</span><strong id="mTotal">0</strong><small>Contatos preparados para análise</small></div>
+      <div class="metric"><span>WhatsApp identificado</span><strong class="green" id="mValid">0</strong><small id="pValid">0% da base</small></div>
+      <div class="metric"><span>Não identificado</span><strong class="red" id="mInvalid">0</strong><small id="pInvalid">0% da base</small></div>
+      <div class="metric"><span>Precisa de revisão</span><strong class="amber" id="mReview">0</strong><small>Consulta inconclusiva ou falha</small></div>
     </section>
+
     <section class="panel results-panel">
-      <div class="section-heading"><div><h2>2. Resultado da validação</h2><p id="queueInfo">Aguardando lista de contatos.</p></div><div class="toolbar"><button class="btn btn-ghost" id="exportBtn" disabled>↓ Exportar CSV</button><button class="btn btn-primary" id="validateBtn" disabled>Validar lote</button></div></div>
-      <div class="progress-wrap"><div class="progress-label"><span id="progressText">Progresso</span><strong id="progressPct">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div>
-      <div class="table-wrap"><table><thead><tr><th>Empresa / Nome</th><th>Telefone original</th><th>Número consultado</th><th>Status</th><th>Retorno TalkMi</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5" class="empty">Importe uma base para visualizar os contatos.</td></tr></tbody></table></div>
-      <div class="footnote">A classificação será conservadora: respostas que não permitam confirmar claramente validade serão marcadas como “Revisar”.</div>
+      <div class="section-heading">
+        <div><span class="step-label">ETAPAS 2 E 3</span><h2>Acompanhar validação</h2><p id="queueInfo">Aguardando lista de contatos.</p></div>
+        <div class="toolbar"><button class="btn btn-ghost" id="exportBtn" type="button" disabled>↓ Exportar CSV</button><button class="btn btn-primary" id="validateBtn" type="button" disabled>Iniciar validação</button></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="progressText">Progresso</span><strong id="progressPct">0%</strong></div>
+        <div class="progress" role="progressbar" aria-label="Progresso da validação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Empresa / Nome</th><th>Telefone original</th><th>Número padronizado</th><th>Status</th><th>Detalhe da análise</th></tr></thead>
+          <tbody id="resultsBody"><tr><td colspan="5" class="empty">Importe uma lista para visualizar os contatos.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="footnote">Os resultados indicam o status técnico identificado no momento da consulta. Um número identificado como válido não representa, por si só, autorização para envio de mensagens.</div>
     </section>
-    <footer>SELERE CONSULTORIA <span>Negócios mais conectados. Resultados mais humanos.</span></footer>
+
+    <footer><strong>SELERE CONSULTORIA</strong><span>Negócios mais conectados. Resultados mais humanos.</span></footer>
   </main>
+
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-describedby="helpDescription">
+      <div class="help-modal-head">
+        <div><span class="step-label">GUIA DE UTILIZAÇÃO</span><h2 id="helpTitle">Como utilizar a plataforma</h2><p id="helpDescription">Siga as etapas para preparar e analisar sua lista de contatos.</p></div>
+        <button class="modal-close" id="closeHelpBtn" type="button" aria-label="Fechar tutorial">×</button>
+      </div>
+      <div class="tutorial-progress"><span id="tutorialProgressBar"></span></div>
+      <div class="tutorial-content" aria-live="polite">
+        <div class="tutorial-step-count" id="tutorialStepCount">PASSO 1 DE 6</div>
+        <div class="tutorial-icon" id="tutorialIcon" aria-hidden="true">▤</div>
+        <h3 id="tutorialStepTitle">Prepare sua planilha</h3>
+        <p id="tutorialStepText"></p>
+        <div class="tutorial-tip" id="tutorialTip"></div>
+      </div>
+      <div class="tutorial-controls">
+        <button class="btn btn-ghost" id="tutorialPrevBtn" type="button" disabled>Voltar</button>
+        <button class="btn btn-primary" id="tutorialNextBtn" type="button">Próximo passo</button>
+      </div>
+    </section>
+  </div>
+
   <script src="/app.js"></script>
-</body></html>
+</body>
+</html>

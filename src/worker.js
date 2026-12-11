@@ -30,7 +30,7 @@ export default {
 
       const backend = String(env.TALKMI_BACKEND_URL || 'https://api.omniagil.com.br').replace(/\/$/, '');
       const token = env.TALKMI_TOKEN;
-      if (!token) return json({ error: 'Integração TalkMi não configurada. Cadastre TALKMI_TOKEN como Secret no Cloudflare.' }, 503);
+      if (!token) return json({ error: 'Serviço de validação não configurado. Entre em contato com o suporte da Selere.' }, 503);
 
       let body;
       try { body = await request.json(); }
@@ -56,7 +56,7 @@ export default {
         catch { data = { raw }; }
         return json({ upstreamOk: upstream.ok, upstreamStatus: upstream.status, requestedNumber: number, data }, upstream.ok ? 200 : 502);
       } catch (error) {
-        return json({ error: error?.name === 'AbortError' ? 'Tempo limite excedido na comunicação com a TalkMi.' : 'Falha de comunicação com a TalkMi.' }, 502);
+        return json({ error: error?.name === 'AbortError' ? 'A consulta excedeu o tempo limite. Tente novamente mais tarde.' : 'Não foi possível concluir a consulta. Tente novamente mais tarde.' }, 502);
       } finally {
         clearTimeout(timeout);
       }

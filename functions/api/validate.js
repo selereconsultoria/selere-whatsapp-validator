@@ -3,7 +3,7 @@ export async function onRequestPost({ request, env }) {
   const token = env.TALKMI_TOKEN;
 
   if (!token) {
-    return Response.json({ error: 'Integração TalkMi não configurada. Cadastre TALKMI_TOKEN como segredo no Cloudflare.' }, { status: 503 });
+    return Response.json({ error: 'Serviço de validação não configurado. Entre em contato com o suporte da Selere.' }, { status: 503 });
   }
 
   let body;
@@ -44,8 +44,8 @@ export async function onRequestPost({ request, env }) {
     }, { status: upstream.ok ? 200 : 502 });
   } catch (error) {
     const message = error?.name === 'AbortError'
-      ? 'Tempo limite excedido na comunicação com a TalkMi.'
-      : 'Falha de comunicação com a TalkMi.';
+      ? 'A consulta excedeu o tempo limite. Tente novamente mais tarde.'
+      : 'Não foi possível concluir a consulta. Tente novamente mais tarde.';
     return Response.json({ error: message }, { status: 502 });
   } finally {
     clearTimeout(timeout);
