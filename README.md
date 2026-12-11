@@ -1,5 +1,5 @@
 # Selere WhatsApp Validator — Cloudflare Workers
-
+Agora vai!
 Aplicação web para importar contatos em CSV/Excel, validar em lote pela API TalkMi, acompanhar indicadores e exportar CSV.
 
 ## Arquitetura desta versão
