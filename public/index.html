@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202124"><title>Selere | WhatsApp Validator</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">S</span><div><strong>SELERE</strong><small>CONSULTORIA E INTELIGÊNCIA EMPRESARIAL</small></div></div><span class="product-tag">WHATSAPP VALIDATOR</span></header>
+  <main class="container">
+    <section class="intro"><div><p class="eyebrow">HIGIENIZAÇÃO DE BASES COMERCIAIS</p><h1>Validador de <em>WhatsApp</em></h1><p class="sub">Importe sua base, valide os números pela API TalkMi e acompanhe os resultados em um único painel.</p></div><div class="status-pill" id="apiStatus"><i></i> Verificando integração</div></section>
+    <section class="panel import-panel">
+      <div class="section-heading"><div><h2>1. Importar contatos</h2><p>Arquivos CSV ou Excel (.xlsx). Também é possível colar números manualmente.</p></div><label class="file-button" for="fileInput">＋ Selecionar arquivo</label><input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden></div>
+      <textarea id="manualInput" placeholder="Cole números com DDI + DDD + telefone, um por linha. Ex.: 5511999999999"></textarea>
+      <div class="import-actions"><span id="loadedInfo">Nenhum contato carregado</span><div><button class="btn btn-ghost" id="clearBtn">Limpar</button><button class="btn btn-primary" id="prepareBtn">Preparar lista</button></div></div>
+      <div class="hint">A planilha pode conter colunas como empresa, CNPJ, nome e telefone. A coluna de telefone será identificada automaticamente quando possível.</div>
+    </section>
+    <section class="dashboard" aria-label="Indicadores">
+      <div class="metric"><span>Total processado</span><strong id="mTotal">0</strong><small>Contatos na fila e consultados</small></div>
+      <div class="metric"><span>WhatsApp válido</span><strong class="green" id="mValid">0</strong><small id="pValid">0% da base</small></div>
+      <div class="metric"><span>Inválidos</span><strong class="red" id="mInvalid">0</strong><small id="pInvalid">0% da base</small></div>
+      <div class="metric"><span>Revisar / erro</span><strong class="amber" id="mReview">0</strong><small>Retorno inconclusivo ou falha</small></div>
+    </section>
+    <section class="panel results-panel">
+      <div class="section-heading"><div><h2>2. Resultado da validação</h2><p id="queueInfo">Aguardando lista de contatos.</p></div><div class="toolbar"><button class="btn btn-ghost" id="exportBtn" disabled>↓ Exportar CSV</button><button class="btn btn-primary" id="validateBtn" disabled>Validar lote</button></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span id="progressText">Progresso</span><strong id="progressPct">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Empresa / Nome</th><th>Telefone original</th><th>Número consultado</th><th>Status</th><th>Retorno TalkMi</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5" class="empty">Importe uma base para visualizar os contatos.</td></tr></tbody></table></div>
+      <div class="footnote">A classificação será conservadora: respostas que não permitam confirmar claramente validade serão marcadas como “Revisar”.</div>
+    </section>
+    <footer>SELERE CONSULTORIA <span>Negócios mais conectados. Resultados mais humanos.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
